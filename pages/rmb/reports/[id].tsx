@@ -1,5 +1,5 @@
 import ReportCard from "@/components/units/ReportCard";
-import { reports, reportsData } from "@/utils/dataAssets";
+import { reportsData } from "@/utils/dataAssets";
 
 const SingleReport = ({data}:any) => {
   return (
@@ -18,7 +18,7 @@ const SingleReport = ({data}:any) => {
 export default SingleReport;
 export const getStaticPaths = () => {
   const dataItem: any = reportsData;
-  const paths = reports.map((report: any) => ({
+  const paths = reportsData.map((report: any) => ({
     params: { id: report.id.toString() },
   }));
   return {
@@ -28,7 +28,7 @@ export const getStaticPaths = () => {
 };
 export const getStaticProps = ({params}:any) => {
   const id = params.id;
-  const data = reports[id-1];
+  const data = reportsData[id-1];
   return {
     props:{
       data
